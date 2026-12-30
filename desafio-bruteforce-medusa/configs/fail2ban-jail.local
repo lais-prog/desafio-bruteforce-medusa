@@ -1,0 +1,34 @@
+# Exemplo defensivo de configuracao do Fail2ban (/etc/fail2ban/jail.local)
+# Objetivo: mitigar ataques de forca bruta contra SSH, FTP e Web.
+
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+bantime.increment = true
+bantime.factor = 2
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled  = true
+port     = ssh
+logpath  = %(sshd_log)s
+maxretry = 4
+
+[vsftpd]
+enabled  = true
+port     = ftp,ftp-data
+logpath  = /var/log/vsftpd.log
+maxretry = 5
+
+[apache-auth]
+enabled  = true
+port     = http,https
+logpath  = %(apache_error_log)s
+maxretry = 5
+
+[nginx-http-auth]
+enabled  = true
+port     = http,https
+logpath  = %(nginx_error_log)s
+maxretry = 5
